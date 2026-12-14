@@ -220,7 +220,7 @@ void xbot::service::Service::fillHeader() {
 }
 
 void xbot::service::Service::heartbeat() {
-  ULOG_ARG_DEBUG(&service_id_, "Sending heartbeat");
+  ULOG_ARG_TRACE(&service_id_, "Sending heartbeat");
   // Send header and data
   packet::PacketPtr ptr = packet::allocatePacket();
   {
@@ -317,7 +317,7 @@ void xbot::service::Service::runProcessing() {
 }
 
 void xbot::service::Service::AdvertiseService() {
-  ULOG_ARG_DEBUG(&service_id_, "Sending SD advertisement");
+  ULOG_ARG_TRACE(&service_id_, "Sending SD advertisement");
   mutex::lockMutex(&state_mutex_);
   AdvertiseServiceImpl();
   mutex::unlockMutex(&state_mutex_);
@@ -579,8 +579,8 @@ void xbot::service::Service::HandleRpcCall(xbot::datatypes::XbotHeader *header, 
   dispatchRpcCall(function_id, call_id, payload, payload_len);
 }
 
-bool xbot::service::Service::TransmitRpcResponse(uint16_t call_id, datatypes::RpcStatus status,
-                                                  const void *data, size_t size) {
+bool xbot::service::Service::TransmitRpcResponse(uint16_t call_id, datatypes::RpcStatus status, const void *data,
+                                                 size_t size) {
   if (!IsClaimed()) {
     ULOG_ARG_WARNING(&service_id_, "TransmitRpcResponse: service not claimed, dropping");
     return false;
